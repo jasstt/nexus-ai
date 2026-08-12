@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Chat</title>
+  <meta name="description" content="Nexus AI — Intelligent multi-model AI chat assistant." />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/chat.css" />
+
+  <!-- highlight.js for code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+  <!-- marked.js — Markdown renderer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <!-- highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <!-- Subtle background -->
+  <div class="orb-bg" style="opacity:0.5;">
+    <div class="orb orb-1" style="opacity:0.06;"></div>
+    <div class="orb orb-2" style="opacity:0.05;"></div>
+  </div>
+
+  <div class="chat-layout">
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <!-- Logo -->
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">✦</div>
+          <span class="sidebar-logo-text">Nexus AI</span>
+        </div>
+
+        <!-- New Chat -->
+        <button id="btn-new-chat" class="btn-new-chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5"  y1="12" x2="19" y2="12"></line>
+          </svg>
+          New Chat
+        </button>
+      </div>
+
+      <!-- Conversation list -->
+      <div id="conv-list" class="conv-list"></div>
+
+      <!-- User profile -->
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div id="user-avatar" class="user-avatar">U</div>
+          <div class="user-info">
+            <div id="user-name"  class="user-name">User</div>
+            <div id="user-email" class="user-email">—</div>
+          </div>
+          <button id="btn-logout" class="btn-logout" title="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main chat area ── -->
+    <main class="chat-main">
+      <!-- Header -->
+      <div class="chat-header">
+        <span id="chat-title" class="chat-title">Nexus AI</span>
+
+        <!-- Model selector -->
+        <div class="model-selector" role="group" aria-label="Select AI model">
+          <button class="model-btn active" data-provider="groq" title="Groq — Llama 3.3 70B">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Groq
+          </button>
+          <button class="model-btn gemini" data-provider="gemini" title="Google Gemini 2.0 Flash">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            Gemini
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages-area" class="messages-area" role="log" aria-live="polite"></div>
+
+      <!-- Input -->
+      <div class="input-area">
+        <div class="input-box">
+          <textarea
+            id="chat-input"
+            placeholder="Message Nexus… (Enter to send, Shift+Enter for new line)"
+            rows="1"
+            aria-label="Chat message input"
+          ></textarea>
+          <button id="btn-send" class="btn-send" aria-label="Send message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint">Nexus AI can make mistakes. Verify important information.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
