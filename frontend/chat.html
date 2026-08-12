@@ -612,17 +612,19 @@ async function sendMessage() {
         <span style="font-weight:600;color:var(--t2)">Nexus</span>
         <span style="color:var(--tm);font-size:.75rem">${time}</span>
       </div>
-      <div class="mbody" id="stream-body">
+      <div class="mbody">
         <div class="typing"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
       </div>
-      <div class="mactions" id="stream-actions"></div>
+      <div class="mactions"></div>
     </div>`;
   msgsEl.appendChild(aRow);
   scrollBottom();
 
-  const streamBody   = document.getElementById('stream-body');
-  const streamActions = document.getElementById('stream-actions');
+  // Capture direct references — NOT getElementById (which would find the first old element)
+  const streamBody    = aRow.querySelector('.mbody');
+  const streamActions = aRow.querySelector('.mactions');
   let full = '';
+
 
   await streamPost(
     '/chat/stream',
