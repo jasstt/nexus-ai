@@ -18,7 +18,8 @@ import os
 async def lifespan(app: FastAPI):
     """Initialize the database on startup."""
     init_db()
-    print("✅  Database initialized")
+    print("[OK] Database initialized")
+
     yield
 
 
